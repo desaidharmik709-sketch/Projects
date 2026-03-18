@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcy — All-in-One Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">Multi-Calcy<span></span></div>
+    
+    </header>
+
+    <!-- Tab Switcher -->
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-calc="standard">
+        <span class="tab-icon">🔢</span>
+        <span class="tab-label">Standard</span>
+      </button>
+      <button class="tab" data-calc="currency">
+        <span class="tab-icon">💱</span>
+        <span class="tab-label">Currency</span>
+      </button>
+      <button class="tab" data-calc="bmi">
+        <span class="tab-icon">⚖️</span>
+        <span class="tab-label">BMI</span>
+      </button>
+      <button class="tab" data-calc="birthday">
+        <span class="tab-icon">🎂</span>
+        <span class="tab-label">Birthday</span>
+      </button>
+          </nav>
+
+    <!-- ══════════════════════════════════════
+         STANDARD CALCULATOR
+    ══════════════════════════════════════ -->
+    <div class="calc-panel active" id="panel-standard">
+      <div class="standard-wrap">
+        <div class="std-display">
+          <div class="std-history" id="std-history"></div>
+          <div class="std-expr" id="std-expr">0</div>
+          <div class="std-live" id="std-live"></div>
+        </div>
+        <div class="std-buttons">
+          <button class="sb sb-fn" data-action="clear" id="std-clear">AC</button>
+          <button class="sb sb-fn" data-action="sign">+/−</button>
+          <button class="sb sb-fn" data-action="percent">%</button>
+          <button class="sb sb-op" data-action="op" data-value="÷">÷</button>
+
+          <button class="sb sb-num" data-action="num" data-value="7">7</button>
+          <button class="sb sb-num" data-action="num" data-value="8">8</button>
+          <button class="sb sb-num" data-action="num" data-value="9">9</button>
+          <button class="sb sb-op" data-action="op" data-value="×">×</button>
+
+          <button class="sb sb-num" data-action="num" data-value="4">4</button>
+          <button class="sb sb-num" data-action="num" data-value="5">5</button>
+          <button class="sb sb-num" data-action="num" data-value="6">6</button>
+          <button class="sb sb-op" data-action="op" data-value="−">−</button>
+
+          <button class="sb sb-num" data-action="num" data-value="1">1</button>
+          <button class="sb sb-num" data-action="num" data-value="2">2</button>
+          <button class="sb sb-num" data-action="num" data-value="3">3</button>
+          <button class="sb sb-op" data-action="op" data-value="+">+</button>
+
+          <button class="sb sb-num sb-zero" data-action="num" data-value="0">0</button>
+          <button class="sb sb-num" data-action="dot">.</button>
+          <button class="sb sb-eq" data-action="equals">=</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         CURRENCY CALCULATOR
+    ══════════════════════════════════════ -->
+    <div class="calc-panel" id="panel-currency">
+      <div class="card-panel">
+        <div class="panel-title">Currency Converter <span class="panel-badge">Live Rates</span></div>
+
+        <div class="currency-amount-box">
+          <input class="big-input" type="number" id="cur-amount" placeholder="50" value="1" />
+          <span class="big-label">Amount</span>
+        </div>
+
+        <div class="currency-row">
+          <div class="cur-select-wrap">
+            <label>From</label>
+            <select id="cur-from" class="cur-select"></select>
+          </div>
+          <button class="swap-btn" id="cur-swap" title="Swap currencies">⇄</button>
+          <div class="cur-select-wrap">
+            <label>To</label>
+            <select id="cur-to" class="cur-select"></select>
+          </div>
+        </div>
+
+        <button class="action-btn cur-color" id="cur-convert">Convert Now</button>
+
+        <div class="result-box" id="cur-result" style="display:none">
+          <div class="res-main" id="cur-res-main"></div>
+          <div class="res-sub" id="cur-res-sub"></div>
+          <div class="res-note" id="cur-rate-note"></div>
+        </div>
+
+        <div class="quick-currencies">
+          <span class="qc-label">Quick:</span>
+          <button class="qc-btn" data-from="USD" data-to="INR">USD→INR</button>
+          <button class="qc-btn" data-from="EUR" data-to="USD">EUR→USD</button>
+          <button class="qc-btn" data-from="GBP" data-to="INR">GBP→INR</button>
+          <button class="qc-btn" data-from="USD" data-to="EUR">USD→EUR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BMI CALCULATOR
+    ══════════════════════════════════════ -->
+    <div class="calc-panel" id="panel-bmi">
+      <div class="card-panel">
+        <div class="panel-title">BMI Calculator <span class="panel-badge bmi-badge">Body Mass Index</span></div>
+
+        <div class="unit-toggle">
+          <button class="ut-btn active" id="bmi-metric" onclick="setBmiUnit('metric')">Metric (kg/cm)</button>
+          <button class="ut-btn" id="bmi-imperial" onclick="setBmiUnit('imperial')">Imperial (lb/in)</button>
+        </div>
+
+        <div class="form-grid" id="bmi-form">
+          <div class="form-field">
+            <label>Height <span id="bmi-h-unit">(cm)</span></label>
+            <input class="form-input" type="number" id="bmi-height" placeholder="170" />
+          </div>
+          <div class="form-field">
+            <label>Weight <span id="bmi-w-unit">(kg)</span></label>
+            <input class="form-input" type="number" id="bmi-weight" placeholder="65" />
+          </div>
+        </div>
+
+        <button class="action-btn bmi-color" id="bmi-calc-btn">Calculate BMI</button>
+
+        <div class="result-box" id="bmi-result" style="display:none">
+          <div class="bmi-score-wrap">
+            <div class="bmi-score" id="bmi-score">--</div>
+            <div class="bmi-category" id="bmi-cat">--</div>
+          </div>
+          <div class="bmi-bar-wrap">
+            <div class="bmi-bar">
+              <div class="bmi-fill" id="bmi-fill"></div>
+              <div class="bmi-pointer" id="bmi-pointer"></div>
+            </div>
+            <div class="bmi-bar-labels">
+              <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+            </div>
+          </div>
+          <div class="res-note" id="bmi-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BIRTHDAY CALCULATOR
+    ══════════════════════════════════════ -->
+    <div class="calc-panel" id="panel-birthday">
+      <div class="card-panel">
+        <div class="panel-title">Birthday Calculator <span class="panel-badge bday-badge">Age & More</span></div>
+
+        <div class="form-field">
+          <label>Your Date of Birth</label>
+          <input class="form-input date-input" type="date" id="bday-input" />
+        </div>
+
+        <button class="action-btn bday-color" id="bday-calc-btn">Calculate</button>
+
+        <div class="result-box" id="bday-result" style="display:none">
+          <div class="bday-grid">
+            <div class="bday-stat">
+              <div class="bday-num" id="bday-years">--</div>
+              <div class="bday-lbl">Years</div>
+            </div>
+            <div class="bday-stat">
+              <div class="bday-num" id="bday-months">--</div>
+              <div class="bday-lbl">Months</div>
+            </div>
+            <div class="bday-stat">
+              <div class="bday-num" id="bday-days">--</div>
+              <div class="bday-lbl">Days</div>
+            </div>
+          </div>
+          <div class="bday-extras">
+            <div class="bday-extra-item" id="bday-next"></div>
+            <div class="bday-extra-item" id="bday-weekday"></div>
+            <div class="bday-extra-item" id="bday-totaldays"></div>
+            <div class="bday-extra-item" id="bday-zodiac"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </div><!-- /app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
